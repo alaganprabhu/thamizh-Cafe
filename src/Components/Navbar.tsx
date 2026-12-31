@@ -1,12 +1,12 @@
 
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import { Coffee, Menu, X } from "lucide-react";
 
 import Button from "./UI/Button";
 import { CAFE, NAV_LINKS } from "../constants";
 
 export default function Navbar() {
-  const [isSticky, setIsSticky] = useState(false);
+  // const [isSticky, setIsSticky] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Handle sticky navbar
@@ -29,7 +29,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`navbar ${isSticky ? "is-sticky" : ""}`} style={{position:'fixed'}}>
+    <header  style={{position:'fixed'}}>
       <div className="cafe-wrap nav-inner">
 
         {/* Logo */}

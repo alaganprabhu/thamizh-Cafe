@@ -1,8 +1,8 @@
-import { useState } from "react";
-import type { FormEvent } from "react";
+// import { useState } from "react";
+// import type { FormEvent } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import Button from "./UI/Button";
-import Toast from "./UI/Toast";
+// import Button from "./UI/Button";
+// import Toast from "./UI/Toast";
 import { CAFE } from "../constants";
 // import { sendContactMessage } from "../services/contactService";
 // import type { ContactErrors, ContactForm } from "../types";

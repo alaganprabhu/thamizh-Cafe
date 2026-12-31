@@ -62,7 +62,7 @@ export default function Menu() {
 
         {/* Category tabs */}
         <div className="category-tabs">
-          {categories.map((category) => (
+          {categories.map((category:any) => (
             <button
               key={category}
               type="button"

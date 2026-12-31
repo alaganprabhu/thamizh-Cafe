@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
-import Button from "./UI/Button";
+// import Button from "./UI/Button";
 // import StarRating from "./UI/StarRating";
 import Toast from "./UI/Toast";
 // import ReviewModal from "./ReviewModal";

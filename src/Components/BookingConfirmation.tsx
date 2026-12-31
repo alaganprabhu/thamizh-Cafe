@@ -1,5 +1,5 @@
-import { MessageCircle } from "lucide-react";
-import Button from "./UI/Button";
+// import { MessageCircle } from "lucide-react";
+// import Button from "./UI/Button";
 // import Confetti from "./ui/Confetti";
 import Modal from "./UI/Modal";
 import type { Booking } from "../Types";
