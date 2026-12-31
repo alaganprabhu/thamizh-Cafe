@@ -109,8 +109,9 @@ export default function Reviews() {
         {/* {loading && <p className="py-16 text-center text-[13px]">Loading reviews...</p>} */}
         {/* {error && <p className="error-text py-16 text-center">{error}</p>} */}
         {/* {!loading && !error && reviews.length === 0 && ( */}
+        {mockReviews.length === 0 && (
           <p className="py-16 text-center text-[13px]">Be the first to leave a review!</p>
-        {/* )} */}
+        )}
 
         {visibleReviews.length > 0 && (
           <div className="review-grid">

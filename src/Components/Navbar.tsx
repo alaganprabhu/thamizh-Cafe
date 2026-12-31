@@ -1,5 +1,5 @@
 
-import {  useState } from "react";
+import { useState } from "react";
 import { Coffee, Menu, X } from "lucide-react";
 
 import Button from "./UI/Button";
@@ -29,7 +29,7 @@ export default function Navbar() {
   };
 
   return (
-    <header  style={{position:'fixed'}}>
+    <header className={`navbar }`} style={{position:'fixed'}}>
       <div className="cafe-wrap nav-inner">
 
         {/* Logo */}
