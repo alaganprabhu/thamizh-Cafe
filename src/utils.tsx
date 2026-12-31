@@ -1,5 +1,5 @@
-import { MAX_GUESTS, MIN_GUESTS, SLOT_MINUTES, WHATSAPP_NUMBER } from "./constants";
-import type { Booking, BookingErrors, BookingForm } from "./Types";
+import { MAX_GUESTS, MIN_GUESTS, SLOT_MINUTES} from "./constants";
+import type {  BookingErrors, BookingForm } from "./Types";
 
 // ---------- Date / time helpers ----------
 

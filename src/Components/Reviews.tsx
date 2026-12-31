@@ -34,11 +34,11 @@ function ReviewCard({ review }: { review: Review }) {
 }
 
 export default function Reviews() {
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  // const [reviews, setReviews] = useState<Review[]>([]);
+  // const [loading, setLoading] = useState(true);
+  // const [error, setError] = useState("");
   const [page, setPage] = useState(0); // 0 = first page
-  const [modalOpen, setModalOpen] = useState(false);
+  // const [modalOpen, setModalOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   // Page load aanadhum reviews fetch pannu
@@ -70,11 +70,11 @@ export default function Reviews() {
   }
 
   // Pudhu review save aanadhum list oda mela serkkanum
-  function handleNewReview(review: Review) {
-    setReviews((prev) => [review, ...prev]);
-    setPage(0);
-    setToast("Thank you for the love! ♡");
-  }
+  // function handleNewReview(review: Review) {
+  //   setReviews((prev) => [review, ...prev]);
+  //   setPage(0);
+  //   setToast("Thank you for the love! ♡");
+  // }
 
   return (
     <section id="reviews" className="review-section section-space">
@@ -107,10 +107,10 @@ export default function Reviews() {
 
         {/* Loading / error / empty / list */}
         {/* {loading && <p className="py-16 text-center text-[13px]">Loading reviews...</p>} */}
-        {error && <p className="error-text py-16 text-center">{error}</p>}
-        {!loading && !error && reviews.length === 0 && (
+        {/* {error && <p className="error-text py-16 text-center">{error}</p>} */}
+        {/* {!loading && !error && reviews.length === 0 && ( */}
           <p className="py-16 text-center text-[13px]">Be the first to leave a review!</p>
-        )}
+        {/* )} */}
 
         {visibleReviews.length > 0 && (
           <div className="review-grid">
