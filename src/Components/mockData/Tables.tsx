@@ -27,6 +27,7 @@ export const sampleBookings: Booking[] = sample.map((item, index) => ({
   id: `BB${1000 + index}`,
   name: "Demo Guest",
   phone: "9876543210",
+  email:"",
   date: getDate(item.day),
   time: item.time,
   guests: 2,
