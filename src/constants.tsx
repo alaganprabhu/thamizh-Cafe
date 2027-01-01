@@ -48,3 +48,9 @@ export const SLOT_MINUTES = 90;
 
 export const MIN_GUESTS = 1;
 export const MAX_GUESTS = 10;
+
+
+// ---------- Email settings ----------
+// Oru browser la oru naalaikku evlo bookings ku email anuppalam.
+// (EmailJS free quota 200/month, adha yaaralum kaali pannaama irukka)
+export const EMAIL_DAILY_LIMIT = 3;

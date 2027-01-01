@@ -2,15 +2,36 @@
 // import Button from "./UI/Button";
 // import Confetti from "./ui/Confetti";
 import Modal from "./UI/Modal";
-import type { Booking } from "../Types";
+import type { Booking, EmailStatus  } from "../Types";
 import {  formatDate, getEndTime } from "../utils";
 
 type BookingConfirmationProps = {
   booking: Booking | null; // null na modal close
+  emailStatus: EmailStatus;
   onClose: () => void;
 };
 
-export default function BookingConfirmation({ booking, onClose }: BookingConfirmationProps) {
+// Email status padi enna message kaattanum
+function getEmailMessage(status: EmailStatus, email: string): string {
+  switch (status) {
+    case "sending":
+      return "Sending your confirmation email...";
+    case "sent":
+      return `Confirmation sent to ${email}. Please check your spam folder too.`;
+    case "limit":
+      return "Email limit reached for today on this browser. Use the WhatsApp button below.";
+    case "failed":
+      return "We couldn't send the email, but your table is booked. Use the WhatsApp button below.";
+    case "not-configured":
+      return "Email confirmation is turned off in this demo.";
+  }
+}
+
+export default function BookingConfirmation({
+  booking,
+  emailStatus,
+  onClose,
+}: BookingConfirmationProps) {
   return (
     <Modal open={booking !== null} onClose={onClose}>
       {booking && (
@@ -31,8 +52,13 @@ export default function BookingConfirmation({ booking, onClose }: BookingConfirm
             <Row label="Table" value={`T${booking.tableNo}`} />
           </dl>
 
+          {/* Email status */}
+          <p className="mt-4 text-center text-[12px] text-muted-foreground" role="status">
+            {getEmailMessage(emailStatus, booking.email)}
+          </p>
+
           {/* WhatsApp: pre-filled message cafe number ku povum */}
-          {/* <div className="mt-6 flex flex-col gap-3">
+          {/* <div className="mt-5 flex flex-col gap-3">
             <a
               href={buildWhatsAppLink(booking)}
               target="_blank"

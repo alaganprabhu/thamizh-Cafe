@@ -7,8 +7,9 @@ import BookingConfirmation from "./BookingConfirmation";
 import { MAX_GUESTS, MIN_GUESTS, TIME_SLOTS } from "../constants";
 import { TABLES } from "./mockData/Tables";
 import { createBooking, getBookedTables } from "./FEServices/Services";
-import type { Booking, BookingErrors, BookingForm } from "../Types";
+import type { Booking, BookingErrors, BookingForm, EmailStatus  } from "../Types";
 import { getDate, isSlotPassed, validateBooking } from "../utils";
+import { sendBookingEmails } from "./FEServices/EmailServices";
 
 const BOOKING_IMAGE =
   "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80";
@@ -17,6 +18,7 @@ const BOOKING_IMAGE =
 const emptyForm: BookingForm = {
   name: "",
   phone: "",
+  email: "",
   date: "",
   time: "",
   guests: 2,
@@ -32,6 +34,7 @@ export default function Booking() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [emailStatus, setEmailStatus] = useState<EmailStatus>("sending");
   const [refreshCount, setRefreshCount] = useState(0); // idha +1 panna tables marubadi load aagum
 
   // Date + time rendum select panna dhaan tables kaattuvom
@@ -67,7 +70,7 @@ export default function Booking() {
   // ---------- Handlers ----------
 
   // Name, phone maadhiri simple fields
-  function updateField(field: "name" | "phone", value: string) {
+  function updateField(field: "name" | "phone" | "email", value: string) {
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: undefined, form: undefined }));
   }
@@ -99,6 +102,12 @@ export default function Booking() {
       setConfirmedBooking(booking); // modal open aagum
       setToast(`Table ${booking.tableNo} booked successfully!`);
       setForm(emptyForm);
+
+      // Booking save aana appuram email. Wait pannaama background la.
+      // sendBookingEmails error throw pannaadhu, status mattum return pannum.
+      setEmailStatus("sending");
+      sendBookingEmails(booking).then(setEmailStatus);
+
     } catch (error) {
       // Example: andha table vera yaaro book pannitaanga
       const message = error instanceof Error ? error.message : "Something went wrong. Please try again.";
@@ -175,6 +184,20 @@ export default function Booking() {
               />
               {errors.phone && <p className="error-text">{errors.phone}</p>}
             </div>
+            {/* Email (confirmation inga varum) */}
+          <div className="mt-4">
+            <label htmlFor="email" className="field-label">Email (for your confirmation)</label>
+            <input
+              id="email"
+              type="email"
+              className="cafe-input"
+              placeholder="you@example.com"
+              maxLength={80}
+              value={form.email}
+              onChange={(e) => updateField("email", e.target.value)}
+            />
+            {errors.email && <p className="error-text">{errors.email}</p>}
+          </div>
           </div>
 
           {/* Date + guests */}
@@ -299,7 +322,7 @@ export default function Booking() {
       </div>
 
       {/* Success modal + toast */}
-      <BookingConfirmation booking={confirmedBooking} onClose={() => setConfirmedBooking(null)} />
+      <BookingConfirmation booking={confirmedBooking} emailStatus={emailStatus} onClose={() => setConfirmedBooking(null)} />
       <Toast message={toast} onClose={() => setToast(null)} />
     </section>
   );

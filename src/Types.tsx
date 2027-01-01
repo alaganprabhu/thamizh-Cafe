@@ -28,6 +28,7 @@ export type Table = {
 export type BookingForm = {
   name: string;
   phone: string;
+  email: string;
   date: string; // "2026-12-30"
   time: string; // "10:30"
   guests: number;
@@ -41,6 +42,7 @@ export type Booking = {
   id: string; // "BB1023"
   name: string;
   phone: string;
+  email: string;
   date: string;
   time: string;
   guests: number;
@@ -81,3 +83,10 @@ export type ContactForm = {
 
 export type ContactErrors = Partial<Record<keyof ContactForm | "form", string>>;
 
+// Confirmation email status (modal la kaattum)
+export type EmailStatus =
+  | "sending" // anuppitu irukku
+  | "sent" // user ku anuppitten
+  | "limit" // indha browser ku innaikku limit mudinjiduchu
+  | "not-configured" // .env la EmailJS keys illa
+  | "failed"; // anuppa mudiyala
